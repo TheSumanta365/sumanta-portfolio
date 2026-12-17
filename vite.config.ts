@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 const site = process.env.SITE_URL || process.env.CF_PAGES_URL;
 const origin = site ? new URL(site).origin : "";
 export default defineConfig(() => ({
+  build: { assetsInlineLimit: 0 },
   plugins: [
     react(),
     tailwind(),
